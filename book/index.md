@@ -1,7 +1,5 @@
 # Đồ án Tiền xử lý dữ liệu
 
-**Mã nguồn:** [github.com/thanh12388h/data_processing](https://github.com/thanh12388h/data_processing)
-
 **Sinh viên:** Lỗ Chí Thành – **MSSV:** 24127541 · Môn: Data Mining
 
 **Mã nguồn:** [github.com/thanh12388h/data_processing](https://github.com/thanh12388h/data_processing)
