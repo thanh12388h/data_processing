@@ -1,0 +1,205 @@
+{
+  "data": {
+    "n": 4249,
+    "start": "2013-04-14",
+    "end": "2024-11-30",
+    "missing": 2772
+  },
+  "acf_nlags": 36,
+  "acf_lag365": 0.7602553715280455,
+  "rolling": {
+    "mean_h1": 31.53516949152543,
+    "mean_h2": 31.281458823529416,
+    "std_h1": 6.790147906285893,
+    "std_h2": 7.077292854052204,
+    "roll90_mean_range": 20.28777777777778,
+    "roll90_std_min": 1.4532474967316849,
+    "roll90_std_max": 8.332620269117836
+  },
+  "interp": [
+    {
+      "method": "forward_fill",
+      "MAE": 2.0759085008155527,
+      "RMSE": 2.871668398067517,
+      "RMSE_std": 0.24781005387862765,
+      "LjungBox_p": 7.199773962394858e-26
+    },
+    {
+      "method": "linear",
+      "MAE": 1.4748272740720951,
+      "RMSE": 2.1115718431315864,
+      "RMSE_std": 0.1101061324472395,
+      "LjungBox_p": 1.2238524807044974e-22
+    },
+    {
+      "method": "poly2",
+      "MAE": 2.1390259183552596,
+      "RMSE": 3.096411628361264,
+      "RMSE_std": 0.2670759095993284,
+      "LjungBox_p": 9.411463938353205e-30
+    },
+    {
+      "method": "poly3",
+      "MAE": 2.2249048289599447,
+      "RMSE": 3.182671106857993,
+      "RMSE_std": 0.30949339833293465,
+      "LjungBox_p": 2.7345492598767824e-34
+    },
+    {
+      "method": "cubic_spline",
+      "MAE": 1.8962279271346474,
+      "RMSE": 2.6209382933682113,
+      "RMSE_std": 0.1956165587462587,
+      "LjungBox_p": 1.0101398722716419e-46
+    }
+  ],
+  "interp_best": "linear",
+  "stationarity": [
+    {
+      "transform": "original",
+      "ADF_p": 0.00011393525036350879,
+      "KPSS_p": 0.1,
+      "PP_p": 3.0922256811511275e-12,
+      "stationary": true
+    },
+    {
+      "transform": "log",
+      "ADF_p": 1.4993563436290583e-06,
+      "KPSS_p": 0.1,
+      "PP_p": 9.651621422593657e-18,
+      "stationary": true
+    },
+    {
+      "transform": "boxcox",
+      "ADF_p": 5.258350893263594e-05,
+      "KPSS_p": 0.1,
+      "PP_p": 8.472631007002254e-13,
+      "stationary": true
+    },
+    {
+      "transform": "diff1",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "PP_p": 0.0,
+      "stationary": true
+    },
+    {
+      "transform": "diff2",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "PP_p": 0.0,
+      "stationary": true
+    },
+    {
+      "transform": "log+diff1",
+      "ADF_p": 5.931750069499028e-30,
+      "KPSS_p": 0.1,
+      "PP_p": 0.0,
+      "stationary": true
+    },
+    {
+      "transform": "boxcox+diff1",
+      "ADF_p": 0.0,
+      "KPSS_p": 0.1,
+      "PP_p": 0.0,
+      "stationary": true
+    },
+    {
+      "transform": "seasonal_diff365",
+      "ADF_p": 6.929329488927253e-15,
+      "KPSS_p": 0.1,
+      "PP_p": 0.0,
+      "stationary": true
+    }
+  ],
+  "stationary_choice": "original",
+  "boxcox_lambda": 1.4522206886794478,
+  "decomp": [
+    {
+      "method": "additive",
+      "resid_var_ratio": 0.1333280907572441
+    },
+    {
+      "method": "multiplicative",
+      "resid_var_ratio": 0.13409552461904586
+    },
+    {
+      "method": "STL_365",
+      "resid_var_ratio": 0.12732005060126736
+    },
+    {
+      "method": "STL_7",
+      "resid_var_ratio": 0.07390509443186301
+    }
+  ],
+  "decomp_best": "STL_7",
+  "features": {
+    "n_time": 8,
+    "n_roll": 15,
+    "n_holidays": 209
+  },
+  "anomaly": {
+    "counts": {
+      "Z-score (deseasonalized)": 92,
+      "IsolationForest (window 7)": 43,
+      "STL residual (MAD)": 316
+    },
+    "jaccard": {
+      "Z-score (deseasonalized)": {
+        "Z-score (deseasonalized)": 1.0,
+        "IsolationForest (window 7)": 0.3107,
+        "STL residual (MAD)": 0.2911
+      },
+      "IsolationForest (window 7)": {
+        "Z-score (deseasonalized)": 0.3107,
+        "IsolationForest (window 7)": 1.0,
+        "STL residual (MAD)": 0.1219
+      },
+      "STL residual (MAD)": {
+        "Z-score (deseasonalized)": 0.2911,
+        "IsolationForest (window 7)": 0.1219,
+        "STL residual (MAD)": 1.0
+      }
+    }
+  },
+  "pacf_p": 14,
+  "forecast": [
+    {
+      "model": "naive (y[t-1])",
+      "MAE": 1.4143529411764706,
+      "RMSE": 1.9246328908926713
+    },
+    {
+      "model": "RF lags",
+      "MAE": 1.4628528303138921,
+      "RMSE": 1.949070863248122
+    },
+    {
+      "model": "RF lags+time",
+      "MAE": 1.393976297959835,
+      "RMSE": 1.8680415776125108
+    },
+    {
+      "model": "RF lags+time+rolling",
+      "MAE": 1.3894809523312297,
+      "RMSE": 1.8686977564672846
+    },
+    {
+      "model": "RF full (+decomp)",
+      "MAE": 1.3864303738540658,
+      "RMSE": 1.875448130665284
+    }
+  ],
+  "top_features": {
+    "lag1": 0.9039,
+    "roll7_mean": 0.0298,
+    "seas_doy": 0.01,
+    "roll7_max": 0.0062,
+    "deseas_lag1": 0.0033,
+    "doy_cos": 0.003,
+    "lag3": 0.0026,
+    "lag2": 0.0025,
+    "roll30_skew": 0.0024,
+    "roll7_skew": 0.0021
+  }
+}

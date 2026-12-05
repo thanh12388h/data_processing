@@ -1,0 +1,251 @@
+{
+  "data": {
+    "total": 50000,
+    "sampled": 20000,
+    "train": 16000,
+    "test": 4000
+  },
+  "eda_mannwhitney": [
+    {
+      "feature": "n_words",
+      "median_neg": 173.0,
+      "median_pos": 173.0,
+      "U": 32082382.0,
+      "p_value": 0.777938108753428,
+      "rank_biserial": 0.002574437500000082
+    },
+    {
+      "feature": "n_chars",
+      "median_neg": 968.0,
+      "median_pos": 975.0,
+      "U": 31980902.5,
+      "p_value": 0.9478777479459848,
+      "rank_biserial": -0.0005967968750000274
+    }
+  ],
+  "eda_ttr": {
+    "equal_size_tokens": 500000,
+    "ttr_equal": {
+      "neg": 0.052714,
+      "pos": 0.05584
+    },
+    "ttr_doc_mean": {
+      "neg": 0.6499521442742919,
+      "pos": 0.6438038641120617
+    }
+  },
+  "eda_zipf": {
+    "slope": -1.1525609254606959,
+    "r2": 0.9978577371499047,
+    "vocab_raw": 72367,
+    "fit_rank_range": [
+      10,
+      5000
+    ]
+  },
+  "pipeline": [
+    {
+      "step": "raw",
+      "vocab": 214409,
+      "d_vocab_pct": 0.0,
+      "mean_words": 232.455875,
+      "median_words": 173.0
+    },
+    {
+      "step": "lowercase",
+      "vocab": 192919,
+      "d_vocab_pct": -10.022900158109035,
+      "mean_words": 232.455875,
+      "median_words": 173.0
+    },
+    {
+      "step": "html",
+      "vocab": 181558,
+      "d_vocab_pct": -5.889000046651703,
+      "mean_words": 230.1550625,
+      "median_words": 172.0
+    },
+    {
+      "step": "url",
+      "vocab": 181501,
+      "d_vocab_pct": -0.03139492613930535,
+      "mean_words": 230.1510625,
+      "median_words": 172.0
+    },
+    {
+      "step": "mention",
+      "vocab": 181503,
+      "d_vocab_pct": 0.0011019223034583832,
+      "mean_words": 230.15225,
+      "median_words": 172.0
+    },
+    {
+      "step": "hashtag",
+      "vocab": 181461,
+      "d_vocab_pct": -0.023140113386555593,
+      "mean_words": 230.149,
+      "median_words": 172.0
+    },
+    {
+      "step": "special_digits",
+      "vocab": 72310,
+      "d_vocab_pct": -60.15121706592601,
+      "mean_words": 231.0253125,
+      "median_words": 172.0
+    },
+    {
+      "step": "quote_trim",
+      "vocab": 68039,
+      "d_vocab_pct": -5.906513621905684,
+      "mean_words": 230.964625,
+      "median_words": 172.0
+    },
+    {
+      "step": "whitespace",
+      "vocab": 68039,
+      "d_vocab_pct": 0.0,
+      "mean_words": 230.964625,
+      "median_words": 172.0
+    }
+  ],
+  "tokenization": [
+    {
+      "strategy": "word (NLTK)",
+      "vocab_size": 84187.0,
+      "oov_rate": 0.01123435654973894,
+      "avg_len": 263.58875
+    },
+    {
+      "strategy": "sentence",
+      "vocab_size": 190562.0,
+      "oov_rate": 0.9683881258674621,
+      "avg_len": 12.06825
+    },
+    {
+      "strategy": "character",
+      "vocab_size": 128.0,
+      "oov_rate": 5.858207935137922e-07,
+      "avg_len": 1280.255
+    },
+    {
+      "strategy": "subword (BPE)",
+      "vocab_size": 7947.0,
+      "oov_rate": 4.973590235847649e-06,
+      "avg_len": 301.593
+    }
+  ],
+  "stopwords": [
+    {
+      "variant": "original",
+      "vocab": 22042,
+      "mean_MI": 0.00015736707103887717,
+      "NB_acc": 0.8365,
+      "NB_f1_macro": 0.8364409551848218
+    },
+    {
+      "variant": "no_stopwords",
+      "vocab": 21858,
+      "mean_MI": 0.000151795674679342,
+      "NB_acc": 0.8495,
+      "NB_f1_macro": 0.8494864161490574
+    },
+    {
+      "variant": "no_stopwords_keep_negation",
+      "vocab": 21877,
+      "mean_MI": 0.00015309981869721792,
+      "NB_acc": 0.84975,
+      "NB_f1_macro": 0.8497342127007219
+    }
+  ],
+  "stem": [
+    {
+      "method": "none",
+      "n_roots": 74876,
+      "collision_rate": 0.0,
+      "words_in_collision": 0.0,
+      "cv_f1_mean": 0.8835260844629154,
+      "cv_f1_std": 0.007138005747376798
+    },
+    {
+      "method": "porter",
+      "n_roots": 53085,
+      "collision_rate": 0.29102783268336985,
+      "words_in_collision": 0.4417570383033282,
+      "cv_f1_mean": 0.8817745765534095,
+      "cv_f1_std": 0.005628122124638376
+    },
+    {
+      "method": "snowball",
+      "n_roots": 46750,
+      "collision_rate": 0.3756343821785352,
+      "words_in_collision": 0.572132592553021,
+      "cv_f1_mean": 0.881835954217979,
+      "cv_f1_std": 0.007019768983405913
+    },
+    {
+      "method": "wordnet_lemma",
+      "n_roots": 67787,
+      "collision_rate": 0.09467653186601843,
+      "words_in_collision": 0.18843154014637534,
+      "cv_f1_mean": 0.8841536188960688,
+      "cv_f1_std": 0.005382047532820043
+    }
+  ],
+  "vector": [
+    {
+      "rep": "BoW",
+      "dim": 19801,
+      "sparsity": 0.9933177491035806,
+      "cos_same": 0.5528306866181453,
+      "cos_diff": 0.5507840086995934,
+      "cos_gap": 0.0020466779185518424,
+      "silhouette_svd50_cos": 0.012681719565897816,
+      "silhouette_tsne2d": 0.00312879029661417,
+      "LR_test_f1": 0.8652455446808209
+    },
+    {
+      "rep": "TFIDF n=1",
+      "dim": 19801,
+      "sparsity": 0.9933177491035806,
+      "cos_same": 0.14040401577949524,
+      "cos_diff": 0.1375361680984497,
+      "cos_gap": 0.0028678476810455322,
+      "silhouette_svd50_cos": 0.024876166135072708,
+      "silhouette_tsne2d": 0.0036096940748393536,
+      "LR_test_f1": 0.8759503801520608
+    },
+    {
+      "rep": "TFIDF n\u22642",
+      "dim": 104914,
+      "sparsity": 0.9973504042596794,
+      "cos_same": 0.06346018612384796,
+      "cos_diff": 0.062204793095588684,
+      "cos_gap": 0.0012553930282592773,
+      "silhouette_svd50_cos": 0.02602844312787056,
+      "silhouette_tsne2d": 0.02920210175216198,
+      "LR_test_f1": 0.8817061647406716
+    },
+    {
+      "rep": "TFIDF n\u22643",
+      "dim": 170739,
+      "sparsity": 0.9980282056969995,
+      "cos_same": 0.04931608587503433,
+      "cos_diff": 0.048337675631046295,
+      "cos_gap": 0.0009784102439880371,
+      "silhouette_svd50_cos": 0.025852855294942856,
+      "silhouette_tsne2d": 0.013171935454010963,
+      "LR_test_f1": 0.8827065354405392
+    },
+    {
+      "rep": "Word2Vec (mean)",
+      "dim": 100,
+      "sparsity": 0.0,
+      "cos_same": 0.9661294221878052,
+      "cos_diff": 0.9643545746803284,
+      "cos_gap": 0.0017748475074768066,
+      "silhouette_svd50_cos": 0.05088706314563751,
+      "silhouette_tsne2d": 0.055734794586896896,
+      "LR_test_f1": 0.8477046826246235
+    }
+  ]
+}

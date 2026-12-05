@@ -1,0 +1,6 @@
+format: jb-book
+root: index
+chapters:
+  - file: 03_temporal_preprocessing
+  - file: 06_text_preprocessing
+  - file: report

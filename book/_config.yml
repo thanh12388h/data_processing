@@ -1,0 +1,17 @@
+title: Tiền xử lý dữ liệu – Chuỗi thời gian & Văn bản
+author: Lỗ Chí Thành (24127541)
+logo: ""
+only_build_toc_files: true
+execute:
+  execute_notebooks: auto      # notebook đã có output thì giữ nguyên; report.md được thực thi khi build
+  timeout: 3600
+  allow_errors: false
+repository:
+  url: https://github.com/thanh12388h/data_processing
+  path_to_book: book
+  branch: main
+html:
+  use_repository_button: true
+  use_issues_button: false
+parse:
+  myst_enable_extensions: [amsmath, dollarmath]
